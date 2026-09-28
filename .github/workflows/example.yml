@@ -1,0 +1,25 @@
+# Example: run GEO Lint on every pull request that touches HTML or Markdown.
+# Copy this file to .github/workflows/ in your own repository.
+name: GEO Lint
+
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - '**/*.md'
+
+jobs:
+  geo-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed by changed-only to diff against the base branch
+
+      - uses: LucasFerrazSEO/geo-lint-action@v1
+        with:
+          files: '**/*.html **/*.md'
+          checks: 'citability,headings,faq-parity,jsonld,chunks'
+          llms-txt: 'llms.txt'
+          changed-only: 'true'
+          strict: 'false'

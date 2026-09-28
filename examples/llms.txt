@@ -1,0 +1,8 @@
+# Exemplo Climatização
+
+> Empresa fictícia de manutenção de ar-condicionado usada como exemplo do geo-lint-action.
+
+## Serviços
+
+- [Limpeza de ar-condicionado](https://example.com/limpeza-de-ar-condicionado/): guia prático de limpeza do split.
+- [Instalação](https://example.com/instalacao/): instalação de aparelhos split.

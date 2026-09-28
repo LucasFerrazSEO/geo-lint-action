@@ -1,0 +1,90 @@
+name: 'GEO Lint (Generative Engine Optimization)'
+description: 'Runs open source GEO content checks (citability, headings, FAQ schema parity, JSON-LD graph, chunks, llms.txt) on pull requests.'
+author: 'Lucas Ferraz'
+branding:
+  icon: 'check-square'
+  color: 'blue'
+
+inputs:
+  files:
+    description: 'Glob pattern(s) of files to check, separated by space, comma or newline. Example: "**/*.html **/*.md".'
+    required: false
+    default: '**/*.html'
+  checks:
+    description: 'Comma-separated checks: citability, headings, faq-parity, jsonld, chunks.'
+    required: false
+    default: 'citability,headings,faq-parity,jsonld,chunks'
+  llms-txt:
+    description: 'Optional path to an llms.txt file to validate with llms-txt-lint.'
+    required: false
+    default: ''
+  strict:
+    description: 'If "true", the step fails when any check reports ATENÇÃO (warning).'
+    required: false
+    default: 'false'
+  changed-only:
+    description: 'If "true", only files changed in the pull request (git diff against the base branch) are checked.'
+    required: false
+    default: 'false'
+  tools-ref:
+    description: 'Branch or tag of the tool repositories to clone.'
+    required: false
+    default: 'main'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Clone GEO lint tools
+      shell: bash
+      env:
+        TOOLS_REF: ${{ inputs.tools-ref }}
+        CHECKS: ${{ inputs.checks }}
+        LLMS_TXT: ${{ inputs.llms-txt }}
+      run: |
+        set -euo pipefail
+        TOOLS_DIR="$RUNNER_TEMP/geo-lint-tools"
+        mkdir -p "$TOOLS_DIR"
+        REPOS=""
+        IFS=',' read -ra ITEMS <<< "$CHECKS"
+        for c in "${ITEMS[@]}"; do
+          c="$(echo "$c" | xargs)"
+          case "$c" in
+            citability) REPOS="$REPOS citability-lint" ;;
+            headings)   REPOS="$REPOS heading-structure-lint" ;;
+            faq-parity) REPOS="$REPOS faq-schema-parity-check" ;;
+            jsonld)     REPOS="$REPOS jsonld-graph-check" ;;
+            chunks)     REPOS="$REPOS chunk-boundary-lint" ;;
+            "") ;;
+            *) echo "::error::Unknown check: $c"; exit 2 ;;
+          esac
+        done
+        if [ -n "$LLMS_TXT" ]; then REPOS="$REPOS llms-txt-lint"; fi
+        for repo in $REPOS; do
+          [ -d "$TOOLS_DIR/$repo" ] && continue
+          git clone --quiet --depth 1 --branch "$TOOLS_REF" "https://github.com/LucasFerrazSEO/$repo" "$TOOLS_DIR/$repo"
+          if [ -f "$TOOLS_DIR/$repo/requirements.txt" ]; then
+            python -m pip install --quiet -r "$TOOLS_DIR/$repo/requirements.txt"
+          fi
+        done
+        echo "GEO_LINT_TOOLS_DIR=$TOOLS_DIR" >> "$GITHUB_ENV"
+
+    - name: Run GEO lint
+      shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        CHECKS: ${{ inputs.checks }}
+        LLMS_TXT: ${{ inputs.llms-txt }}
+        STRICT: ${{ inputs.strict }}
+        CHANGED_ONLY: ${{ inputs.changed-only }}
+      run: |
+        set -uo pipefail
+        ARGS=(--tools-dir "$GEO_LINT_TOOLS_DIR" --files "$FILES" --checks "$CHECKS")
+        [ -n "$LLMS_TXT" ] && ARGS+=(--llms-txt "$LLMS_TXT")
+        [ "$STRICT" = "true" ] && ARGS+=(--strict)
+        [ "$CHANGED_ONLY" = "true" ] && ARGS+=(--changed-only)
+        python "$GITHUB_ACTION_PATH/run_checks.py" "${ARGS[@]}"
