@@ -1,4 +1,4 @@
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 # geo-lint-action
 
@@ -27,6 +27,8 @@ are printed in Brazilian Portuguese.
 - [FAQ](#faq)
 - [Limitations](#limitations)
 - [Methodology](#methodology)
+- [Learn more](#learn-more)
+- [Related repositories](#related-repositories)
 - [Contributing](#contributing)
 - [Author](#author)
 - [License](#license)
@@ -191,6 +193,25 @@ The action comes from the internal piece audit pipeline of
 runs these checks before every publication. It is generalized here for
 public use: no site-specific rules, and each check stays in its own
 repository as the single source of truth for its logic.
+
+## Learn more
+
+These pages explain the subject in more depth. They are written in Brazilian Portuguese.
+
+- [Auditoria de GEO com critério de medição por item](https://lucasferraz.com/blog/auditoria-tecnica-de-geo/) (article on lucasferraz.com): a technical GEO audit checklist with a pass criterion for each item, from bots and rendering to llms.txt and schema.
+- [O que é GEO (Generative Engine Optimization)?](https://lucasferrazseo.com/glossario/geo/) (glossary entry, Lucas Ferraz SEO): what GEO is, how it differs from SEO and how to measure AI citation.
+- [O que é chunking?](https://lucasferrazseo.com/glossario/chunking/) (glossary entry, Lucas Ferraz SEO): how text is split into pieces that AI retrieves before answering, and how to write each paragraph.
+
+## Related repositories
+
+Other open source repositories by the same author:
+
+- [citability-lint](https://github.com/LucasFerrazSEO/citability-lint): CLI that flags what keeps a passage from being cited by AI search.
+- [chunk-boundary-lint](https://github.com/LucasFerrazSEO/chunk-boundary-lint): CLI that checks whether the first paragraph of each section stands on its own when an AI extracts it.
+- [llms-txt-lint](https://github.com/LucasFerrazSEO/llms-txt-lint): CLI that validates the structure of an llms.txt file.
+- [ai-readiness-check](https://github.com/LucasFerrazSEO/ai-readiness-check): CLI that scores a site's technical readiness for AI search (llms.txt, AI bots in robots.txt, entity schema).
+- [heading-structure-lint](https://github.com/LucasFerrazSEO/heading-structure-lint): CLI that checks heading hierarchy: single H1, no skipped levels, empty headings.
+- [faq-schema-parity-check](https://github.com/LucasFerrazSEO/faq-schema-parity-check): CLI that compares the visible FAQ in the HTML with the FAQPage in the JSON-LD.
 
 ## Contributing
 
