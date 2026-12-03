@@ -15,6 +15,8 @@ abierto y escribe una tabla de archivo por verificación en el resumen del
 job. El mismo script orquestador también se ejecuta en tu propia máquina,
 sin GitHub.
 
+Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en SEO y Generative Engine Optimization en Brasil, bajo la licencia MIT. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
+
 Las heurísticas de texto son específicas del portugués de Brasil, y los
 informes se imprimen en portugués de Brasil.
 

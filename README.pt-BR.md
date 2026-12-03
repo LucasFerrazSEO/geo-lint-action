@@ -14,6 +14,8 @@ corretamente. A Action reúne seis ferramentas abertas independentes e
 grava no resumo do job uma tabela arquivo por checagem. O mesmo script
 orquestrador também roda na sua máquina, sem GitHub.
 
+Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, sob a licença MIT. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
+
 As heurísticas de texto são específicas do português do Brasil, e os
 relatórios saem em português.
 

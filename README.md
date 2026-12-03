@@ -14,6 +14,8 @@ six standalone open source tools and writes a file by check table to the
 job summary. The same orchestrator script also runs on your own machine,
 without GitHub.
 
+Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, under the MIT license. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+
 The text heuristics are specific to Brazilian Portuguese, and the reports
 are printed in Brazilian Portuguese.
 
