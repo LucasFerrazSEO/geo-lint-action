@@ -20,8 +20,28 @@ Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en 
 Las heurísticas de texto son específicas del portugués de Brasil, y los
 informes se imprimen en portugués de Brasil.
 
+## De un vistazo
+
+| | |
+|---|---|
+| Qué es | GitHub Action que ejecuta revisiones de Generative Engine Optimization (GEO) en los pull requests |
+| Para quién es | Equipos que publican contenido en HTML o Markdown mediante pull requests y quienes revisan esos pull requests |
+| Problema que resuelve | Ejecutar seis herramientas de GEO a mano antes de cada publicación es fácil de omitir, y una revisión omitida deja que un schema de FAQ roto o un nodo JSON-LD huérfano llegue a producción |
+| Qué verifica | Citabilidad, estructura de encabezados, paridad del schema de FAQ, grafo JSON-LD, fronteras de chunk, estructura del llms.txt |
+| Entrada | Archivos HTML y Markdown del pull request (patrones glob), archivo llms.txt opcional |
+| Salida | Un único check con tabla por archivo y revisión en el resumen del job, anotaciones de advertencia en el pull request, JSON en local (`--json`), paso que falla con `strict` |
+| Requisitos | Runner de GitHub con bash y git, o en local Python 3.9+ con los seis repositorios de las herramientas clonados uno al lado del otro |
+| Dónde se ejecuta | En tu propio runner o en tu máquina, con acceso a la red solo para clonar los repositorios de las herramientas desde GitHub |
+| Idioma del informe | Portugués de Brasil |
+| Superficies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitaciones | Las revisiones de texto usan heurísticas del portugués de Brasil, y todas las revisiones son mecánicas y producen falsos positivos |
+| Licencia | MIT |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Cómo citar | `Cite this repository` (`CITATION.cff`) |
+
 ## Contenido
 
+- [De un vistazo](#de-un-vistazo)
 - [Antecedentes](#antecedentes)
 - [Qué verifica](#qué-verifica)
 - [Requisitos](#requisitos)

@@ -19,8 +19,28 @@ Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SE
 As heurísticas de texto são específicas do português do Brasil, e os
 relatórios saem em português.
 
+## Resumo rápido
+
+| | |
+|---|---|
+| O que é | GitHub Action que roda checagens de Generative Engine Optimization (GEO) nos pull requests |
+| Para quem é | Equipes que publicam conteúdo em HTML ou Markdown por pull request e quem revisa esses pull requests |
+| Problema que resolve | Rodar seis ferramentas de GEO à mão antes de cada publicação é fácil de pular, e a checagem pulada deixa um schema de FAQ quebrado ou um nó JSON-LD órfão chegar à produção |
+| O que verifica | Citabilidade, estrutura de headings, paridade do schema de FAQ, grafo JSON-LD, fronteiras de chunk, estrutura do llms.txt |
+| Entrada | Arquivos HTML e Markdown do pull request (padrões glob), arquivo llms.txt opcional |
+| Saída | Um único check com tabela por arquivo e checagem no resumo do job, anotações de aviso no pull request, JSON localmente (`--json`), passo que falha com `strict` |
+| Requisitos | Runner do GitHub com bash e git, ou localmente Python 3.9+ com os seis repositórios das ferramentas clonados lado a lado |
+| Onde roda | No seu próprio runner ou na sua máquina, com acesso à rede só para clonar os repositórios das ferramentas no GitHub |
+| Idioma do relatório | Português do Brasil |
+| Superfícies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitações | As checagens de texto usam heurísticas do português do Brasil, e todas as checagens são mecânicas e geram falsos positivos |
+| Licença | MIT |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Como citar | `Cite this repository` (`CITATION.cff`) |
+
 ## Sumário
 
+- [Resumo rápido](#resumo-rápido)
 - [Contexto](#contexto)
 - [O que a ferramenta verifica](#o-que-a-ferramenta-verifica)
 - [Requisitos](#requisitos)

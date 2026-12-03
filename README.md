@@ -19,8 +19,28 @@ Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Gener
 The text heuristics are specific to Brazilian Portuguese, and the reports
 are printed in Brazilian Portuguese.
 
+## At a glance
+
+| | |
+|---|---|
+| What it is | GitHub Action that runs Generative Engine Optimization (GEO) checks on pull requests |
+| Who it is for | Teams that publish HTML or Markdown content through pull requests, and reviewers of those pull requests |
+| Problem it solves | Running six GEO tools by hand before every publication is easy to skip, and a skipped check lets a broken FAQ schema or orphan JSON-LD node reach production |
+| What it checks | Citability, heading structure, FAQ schema parity, JSON-LD graph, chunk boundaries, llms.txt structure |
+| Input | HTML and Markdown files of the pull request (glob patterns), optional llms.txt file |
+| Output | Single check with a file by check table in the job summary, warning annotations on the pull request, JSON locally (`--json`), failing step with `strict` |
+| Requirements | GitHub runner with bash and git, or locally Python 3.9+ with the six tool repositories cloned side by side |
+| Runs on | Your own runner or machine, with network access only to clone the tool repositories from GitHub |
+| Report language | Brazilian Portuguese |
+| Related surfaces | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitations | The text checks use Brazilian Portuguese heuristics, and all checks are mechanical and produce false positives |
+| License | MIT |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| How to cite | `Cite this repository` (`CITATION.cff`) |
+
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [Background](#background)
 - [What it checks](#what-it-checks)
 - [Requirements](#requirements)
